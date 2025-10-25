@@ -70,8 +70,17 @@ console.log(`Число ${numForCountDiv} делится на 2, пока не �
 // Задача 20
 function createCounter() { 
   let count = 0; 
-  return function() { 
+  return function(arg) { 
+    if (arg==='reset') {
+        count=0;
+    }
+        
     count++; 
+
+    if (arg==='get') {
+        console.log(`Текущее значение счетчика: ${count}`); 
+    }
+
     console.log(`Вызов №${count}`); 
   }; 
 } 
@@ -81,6 +90,11 @@ const counter = createCounter();
 console.log("Задача №20:");
 counter();
 counter();
+counter();
+counter('reset');
+counter();
+counter();
+counter('get');
 counter();
 
 
